@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Azuurra - Premium Earning Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        * { font-family: 'Inter', sans-serif; }
+        .gradient-text { background: linear-gradient(135deg, #10B981 0%, #F59E0B 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn-gold { background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%); }
+        .btn-green { background: linear-gradient(135deg, #10B981 0%, #059669 100%); }
+        .package-card { background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%); border: 1px solid rgba(245, 158, 11, 0.2); }
+        .glass-effect { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body class="bg-slate-900 text-white">
+    <!-- WhatsApp Float -->
+    <a href="https://wa.me/2348143748158" target="_blank" class="fixed bottom-6 right-6 z-50 bg-green-500 text-white p-4 rounded-full shadow-2xl">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Nav -->
+    <nav class="fixed w-full z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 bg-gradient-to-br from-green-500 to-yellow-500 rounded-lg flex items-center justify-center font-bold">A</div>
+                <span class="text-2xl font-bold gradient-text">Azuurra</span>
+            </div>
+            <button onclick="showLogin()" class="btn-gold px-6 py-2 rounded-full font-semibold">Login</button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="pt-32 pb-20 px-4">
+        <div class="max-w-7xl mx-auto text-center">
+            <h1 class="text-5xl font-bold mb-6">Grow Your Wealth with <span class="gradient-text">Azuurra</span></h1>
+            <p class="text-xl text-gray-400 mb-8">Nigeria's trusted earning platform. Buy coupons, activate packages, earn daily.</p>
+            <button onclick="showLogin()" class="btn-gold px-8 py-4 rounded-full font-bold text-lg">Start Earning Now</button>
+        </div>
+    </section>
+
+    <!-- Packages -->
+    <section class="py-20 px-4 bg-slate-800/50">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold text-center mb-12">Investment <span class="gradient-text">Packages</span></h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="packages"></div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-800 rounded-2xl p-8 max-w-md w-full border border-slate-700">
+            <h2 class="text-2xl font-bold mb-4">Login</h2>
+            <input type="email" id="email" placeholder="Email" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 mb-4">
+            <input type="password" id="password" placeholder="Password" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-4 py-3 mb-4">
+            <button onclick="login()" class="w-full btn-green py-3 rounded-lg font-semibold mb-2">Login</button>
+            <button onclick="adminLogin()" class="w-full btn-gold py-3 rounded-lg font-semibold">Admin Login</button>
+            <p class="text-center text-gray-400 text-sm mt-4">Admin: admin@azuurra.com / admin123</p>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="hidden min-h-screen bg-slate-900 pt-24 px-4">
+        <div class="max-w-7xl mx-auto">
+            <h1 class="text-3xl font-bold mb-8">Admin Dashboard</h1>
+            <div class="grid md:grid-cols-4 gap-6 mb-8">
+                <div class="glass-effect rounded-2xl p-6">
+                    <div class="text-gray-400 text-sm">Total Users</div>
+                    <div class="text-3xl font-bold">1,234</div>
+                </div>
+                <div class="glass-effect rounded-2xl p-6 border border-yellow-500/20">
+                    <div class="text-gray-400 text-sm">Revenue</div>
+                    <div class="text-3xl font-bold text-yellow-500">₦125K</div>
+                </div>
+            </div>
+            
+            <div class="glass-effect rounded-2xl p-6 mb-6">
+                <h3 class="text-xl font-bold mb-4">Generate Coupons</h3>
+                <div class="flex gap-4">
+                    <select id="pkg" class="bg-slate-800 border border-slate-700 rounded-lg px-4 py-3">
+                        <option value="starter">Starter - ₦500</option>
+                        <option value="premium">Premium - ₦1,300</option>
+                        <option value="diamond">Diamond - ₦2,200</option>
+                        <option value="ruby">Ruby - ₦3,500</option>
+                        <option value="redice">Red Ice - ₦5,500</option>
+                        <option value="gold">Gold - ₦10,000</option>
+                    </select>
+                    <button onclick="generateCoupon()" class="btn-green px-6 py-3 rounded-lg">Generate</button>
+                </div>
+                <div id="coupons" class="mt-4 grid md:grid-cols-3 gap-4"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const packages = [
+            {name:'Starter Package',price:500,daily:50,total:1500,color:'from-gray-400 to-gray-600'},
+            {name:'Premium Package',price:1300,daily:150,total:4500,color:'from-blue-400 to-blue-600'},
+            {name:'Diamond Package',price:2200,daily:280,total:8400,color:'from-cyan-400 to-cyan-600'},
+            {name:'Ruby Package',price:3500,daily:500,total:15000,color:'from-red-400 to-red-600'},
+            {name:'Red Ice Package',price:5500,daily:850,total:25500,color:'from-rose-400 to-rose-600'},
+            {name:'Gold Package',price:10000,daily:1700,total:51000,color:'from-yellow-400 to-yellow-600'}
+        ];
+
+        document.getElementById('packages').innerHTML = packages.map(p=>`
+            <div class="package-card rounded-2xl p-6">
+                <h3 class="text-xl font-bold mb-2">${p.name}</h3>
+                <div class="text-3xl font-bold text-yellow-500 mb-4">₦${p.price.toLocaleString()}</div>
+                <div class="space-y-2 mb-6 text-sm">
+                    <div class="flex justify-between"><span class="text-gray-400">Daily</span><span class="text-green-400">₦${p.daily.toLocaleString()}</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">Total</span><span>₦${p.total.toLocaleString()}</span></div>
+                    <div class="flex justify-between"><span class="text-gray-400">ROI</span><span class="text-yellow-500">${((p.total/p.price-1)*100).toFixed(0)}%</span></div>
+                </div>
+                <button class="w-full btn-gold py-3 rounded-xl font-semibold">Buy Now</button>
+            </div>
+        `).join('');
+
+        function showLogin(){document.getElementById('loginModal').classList.remove('hidden')}
+        function login(){document.getElementById('loginModal').classList.add('hidden')}
+        function adminLogin(){
+            if(document.getElementById('email').value==='admin@azuurra.com'&&document.getElementById('password').value==='admin123'){
+                document.getElementById('loginModal').classList.add('hidden');
+                document.querySelector('main').classList.add('hidden');
+                document.getElementById('adminPanel').classList.remove('hidden');
+            }else{alert('Wrong credentials! Use admin@azuurra.com / admin123')}
+        }
+        function generateCoupon(){
+            const pkg = document.getElementById('pkg').value;
+            const code = 'AZUU-'+Math.random().toString(36).substr(2,4).toUpperCase()+'-'+Math.random().toString(36).substr(2,4).toUpperCase();
+            document.getElementById('coupons').innerHTML += `
+                <div class="bg-slate-800 rounded-lg p-4 border border-slate-700">
+                    <div class="font-mono text-lg font-bold text-yellow-500">${code}</div>
+                    <div class="text-sm text-gray-400">${pkg.toUpperCase()}</div>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
